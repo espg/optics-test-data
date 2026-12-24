@@ -91,6 +91,7 @@ Density is very uneven, which is the point of using it as a benchmark.
   neighbouring line on the east side. Where canopy is present, sampling is
   roughly 13–15 points per m² in the north and south thirds and 30–36 in the
   middle band: steps of 2–3×, with no radial falloff.
+
 ![Sampling density](density_check.png)
 
 Left: all vegetation returns. Right: returns per m² counted only where canopy
@@ -108,7 +109,7 @@ v1.1 keeps one copy of each, assigning an edge point to the pixel on its east
 or north side. Of the 165,124 affected points, 49 could not be matched to a
 pixel that way and keep an arbitrary copy.
 
-Genuine coincident returns are kept: 256 points in v1.1 share X, Y and Z with
+Genuine coincident returns are kept: 256 points in v1.1 repeat the X, Y and Z of
 another point because two laser returns fell within the same centimetre.
 
 ### Columns (full file)
