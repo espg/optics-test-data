@@ -85,8 +85,11 @@ Density is very uneven, which is the point of using it as a benchmark.
   neighbouring line on the east side. Where canopy is present, sampling is
   roughly 13–15 points per m² in the north and south thirds and 30–36 in the
   middle band: steps of 2–3×, with no radial falloff.
-- 166,993 points (2%) are exact duplicates of another point in X, Y and Z,
-  which makes the data a useful test of tie-breaking.
+- 166,993 rows (2%) repeat the X, Y and Z of another row. These are not
+  repeat laser returns: they are points lying exactly on a 1 m pixel edge
+  (a coordinate ending in .50), which the join to the spectrometer imagery
+  matched to both neighbouring pixels. They are spread evenly over the scene
+  (3.9% of rows everywhere) and make the data a useful test of tie-breaking.
 
 ![Sampling density](density_check.png)
 
