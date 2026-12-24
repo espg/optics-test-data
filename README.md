@@ -18,8 +18,8 @@ Both are Parquet (zstd) and hold the same 8,338,335 rows in the same order.
 | `extractionLAS_subset_v1.1.parquet` | all 11 | 68 MB |
 
 ```
-c1982710ae31dd26848ad715bc38dabff937413e07d666b12bc7de0ca4d4bec8  extractionLAS_subset_xyz_v1.1.parquet
-a9bd2e675a0e6afe9b6f71ceb95eacc61a4fda8d6d52afe944feb4bbe2af3cac  extractionLAS_subset_v1.1.parquet
+fef72d3194eff6bfb53d23c4b8e51585766076e63521f9631cde51aa6276a3bb  extractionLAS_subset_xyz_v1.1.parquet
+ea37853cb101952a7e7058db9ec6b7bc46bf92aab74b58e71b8621b558d965c5  extractionLAS_subset_v1.1.parquet
 ```
 
 ### Versions
@@ -106,8 +106,18 @@ they appear two or four times with the same X, Y and Z but different spectral
 and bare-earth values. That affected 2% of rows, spread evenly over the scene.
 
 v1.1 keeps one copy of each, assigning an edge point to the pixel on its east
-or north side. Of the 165,124 affected points, 49 could not be matched to a
-pixel that way and keep an arbitrary copy.
+or north side (north-east at a corner). In the v1.0 file the copies always
+appear in the same order, so the rule can be applied by row position alone:
+
+- vertical edge (X ends in .50): keep the later row;
+- horizontal edge (Y ends in .50): keep the earlier row;
+- corner (both): keep the second of the four rows.
+
+This agrees with matching each copy's spectral values against the other
+points in the neighbouring pixels, for every point where that check is
+possible. Five corner points have no north-east copy in the original file
+(it fell below the 1.5 m height cut there); they keep the earliest remaining
+row.
 
 Genuine coincident returns are kept: 256 points in v1.1 repeat the X, Y and Z of
 another point because two laser returns fell within the same centimetre.
